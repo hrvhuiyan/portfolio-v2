@@ -78,3 +78,26 @@
 })();
   if (year) year.textContent = new Date().getFullYear();
 })();
+
+(function () {
+  'use strict';
+  document.querySelectorAll('#skills .card').forEach(function (card) {
+    card.querySelectorAll('.tags li').forEach(function (tag, i) { tag.style.setProperty('--i', i); });
+  });
+  var el = document.getElementById('role-text');
+  if (!el) return;
+  var roles = ['Odoo ERP & IT Support', 'Data Analyst', 'Business Intelligence Analyst'];
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = roles[0]; return; }
+  var r = 0, c = roles[0].length, deleting = true;
+  function tick() {
+    var word = roles[r];
+    el.textContent = word.slice(0, c);
+    var delay = deleting ? 45 : 85;
+    if (!deleting && c === word.length) { deleting = true; delay = 1600; }
+    else if (deleting && c === 0) { deleting = false; r = (r + 1) % roles.length; delay = 350; }
+    c += deleting ? -1 : 1;
+    if (c < 0) c = 0;
+    setTimeout(tick, delay);
+  }
+  setTimeout(tick, 1600);
+})();
