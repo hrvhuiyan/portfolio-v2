@@ -129,3 +129,47 @@ h2::after{transform-origin:left;transition:transform .8s ease .15s}
 .hero{background:linear-gradient(120deg,#fdeed3,#fdf6ec 55%,#e0f2f1);background-size:200% 200%}
 .section-alt{background:linear-gradient(180deg,rgba(243,231,211,.65),rgba(232,238,242,.75))}
 .hero::before,.hero::after{background:rgba(180,83,9,.10)}
+
+/* Dark theme matching original portfolio: bg #1f242d, second #323946, accent #0ef */
+:root{--bg:#1f242d;--bg-alt:#323946;--text:#fff;--muted:#d7dee8;--accent:#0ef;--accent-dark:#0ef;--border:#3d4657;--shadow:0 8px 24px rgba(0,0,0,.35)}
+body{background:#1f242d;color:#fff}
+.site-header{background:rgba(31,36,45,.96);border-bottom:1px solid #323946}
+.logo{color:#fff}.nav-link{color:#e8eef5}.nav-link:hover,.nav-link.active{color:#0ef}.menu-toggle span{background:#fff}
+.hero{background:#1f242d;min-height:92vh;display:flex;align-items:center}
+.hero::before,.hero::after{background:rgba(0,238,255,.10)}
+.greeting{font-size:1.6rem;font-weight:700;color:#fff;margin:0}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:800;color:#fff}
+.role-line{font-size:clamp(1.3rem,3vw,2rem);font-weight:700;color:#fff}
+#role-text{color:#0ef}
+#role-text::after{content:"|";margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-grid{grid-template-columns:1.1fr .9fr;width:100%}
+.hero-photo img{width:min(480px,100%);border-radius:50%;background:transparent;box-shadow:0 0 45px rgba(0,238,255,.45);border:4px solid rgba(0,238,255,.55)}
+.hero-photo::before{inset:2% 8%;border-color:rgba(0,238,255,.5);box-shadow:0 0 35px rgba(0,238,255,.35)}
+.btn-primary{background:#0ef;color:#1f242d;border-color:#0ef;box-shadow:0 0 1rem rgba(0,238,255,.6)}
+.btn-primary:hover{background:#0ef;color:#1f242d}
+.btn-secondary{background:transparent;color:#0ef;border-color:#0ef}
+.social-links a{color:#0ef;border:2px solid #0ef;border-radius:50%;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:.8rem;font-weight:700;transition:.3s}
+.social-links a:hover{background:#0ef;color:#1f242d;box-shadow:0 0 18px rgba(0,238,255,.7)}
+.section{background:#1f242d}.section-alt{background:#323946}
+h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;color:#fff}
+h2::after{background:linear-gradient(90deg,#0ef,#7df9ff)}
+.lead,.hero-summary{color:#d7dee8}
+.card{background:rgba(50,57,70,.92);border-color:#3d4657;color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.card::before{background:linear-gradient(90deg,#0ef,#7df9ff)}
+.card:hover{border-color:#0ef;box-shadow:0 0 24px rgba(0,238,255,.35)}
+.organization{color:#0ef}.date{color:#d7dee8}
+.tags li{background:#1f242d;color:#fff;border:1px solid rgba(0,238,255,.45)}
+.tags li:hover{background:#0ef;color:#1f242d;box-shadow:0 0 14px rgba(0,238,255,.7);transform:translateY(-2px) scale(1.05)}
+.project-category{color:#0ef}
+.site-footer{background:#323946;color:#fff}
+#skills h2{font-size:clamp(2.4rem,5vw,3.6rem);text-transform:uppercase;letter-spacing:.02em}
+#skills .card{border:2px solid rgba(0,238,255,.35);background:linear-gradient(160deg,rgba(50,57,70,.98),rgba(31,36,45,.98))}
+#skills .card h3{font-size:1.45rem;font-weight:800;background:linear-gradient(90deg,#fff,#0ef,#fff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shineText 3.5s linear infinite}
+@keyframes shineText{to{background-position:200% 0}}
+#skills .tags li{opacity:0;transform:scale(.7) translateY(10px);font-weight:700;padding:.45rem .85rem}
+#skills .card.visible .tags li{animation:tagPop .45s ease forwards;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes tagPop{to{opacity:1;transform:none}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;text-align:center}.hero-photo{order:-1}.hero-photo img{width:min(320px,85vw)}.social-links,.hero-actions{justify-content:center}}
+@media(max-width:720px){.primary-nav{background:rgba(31,36,45,.98)}}
+@media(prefers-reduced-motion:reduce){#role-text::after,#skills .card h3{animation:none}#skills .tags li{opacity:1;transform:none;animation:none}}
