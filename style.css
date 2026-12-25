@@ -173,3 +173,6 @@ h2::after{background:linear-gradient(90deg,#0ef,#7df9ff)}
 @media(max-width:900px){.hero-grid{grid-template-columns:1fr;text-align:center}.hero-photo{order:-1}.hero-photo img{width:min(320px,85vw)}.social-links,.hero-actions{justify-content:center}}
 @media(max-width:720px){.primary-nav{background:rgba(31,36,45,.98)}}
 @media(prefers-reduced-motion:reduce){#role-text::after,#skills .card h3{animation:none}#skills .tags li{opacity:1;transform:none;animation:none}}
+
+.hero .container{width:min(1120px,92%);margin:0 auto}
+.social-links a{width:auto;height:auto;padding:.55rem 1.1rem;border-radius:999px}
