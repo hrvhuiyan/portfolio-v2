@@ -101,3 +101,19 @@
   }
   setTimeout(tick, 1600);
 })();
+
+(function () {
+  'use strict';
+  var form = document.getElementById('message-form');
+  if (!form) return;
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var name = document.getElementById('msg-name').value.trim();
+    var email = document.getElementById('msg-email').value.trim();
+    var message = document.getElementById('msg-text').value.trim();
+    if (!message) { document.getElementById('msg-text').focus(); return; }
+    var text = 'Hello Harun, I am ' + (name || 'a visitor') + '. ' + message;
+    if (email) text += ' (My email: ' + email + ')';
+    window.open('https://wa.me/8801608720925?text=' + encodeURIComponent(text), '_blank', 'noopener');
+  });
+})();
