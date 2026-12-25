@@ -176,3 +176,5 @@ h2::after{background:linear-gradient(90deg,#0ef,#7df9ff)}
 
 .hero .container{width:min(1120px,92%);margin:0 auto}
 .social-links a{width:auto;height:auto;padding:.55rem 1.1rem;border-radius:999px}
+
+.hero-photo img{width:min(440px,100%);aspect-ratio:4/5;object-fit:cover;object-position:top center;border-radius:50%}
