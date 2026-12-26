@@ -104,7 +104,7 @@
 
 (function () {
   'use strict';
-  var form = document.getElementById('message-form');
+  /* Hero buttons: last clicked stays full colour, others return to outline */ var heroButtons = document.querySelectorAll('.hero-actions .btn'); heroButtons.forEach(function (btn) { btn.addEventListener('click', function () { heroButtons.forEach(function (other) { other.classList.remove('btn-active'); }); btn.classList.add('btn-active'); }); }); var form = document.getElementById('message-form');
   if (!form) return;
   form.addEventListener('submit', function (event) {
     event.preventDefault();
