@@ -86,7 +86,7 @@
   });
   var el = document.getElementById('role-text');
   if (!el) return;
-  var roles = ['Odoo ERP & IT Support', 'Data Analyst', 'Business Intelligence Analyst'];
+  var roles = ['Business Analyst', 'Odoo ERP & IT Support Executive', 'Data Analyst'];
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = roles[0]; return; }
   var r = 0, c = roles[0].length, deleting = true;
   function tick() {
